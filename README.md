@@ -1,0 +1,59 @@
+# Zed extension for Vox
+
+Teaches Zed about the Vox language and connects the **vox-analyzer** language server.
+
+- Language: the native **tree-sitter-vox** grammar from
+  [`vox-grammar`](https://github.com/MimiRabbit87/vox-grammar), pinned by `rev` in `extension.toml`.
+  It parses every file in `Lib/Code` without error nodes, so highlighting, rainbow brackets,
+  auto-indent and the outline follow real Vox syntax.
+- Language server: [`vox-analyzer`](https://github.com/MimiRabbit87/vox-analyzer). Diagnostics,
+  hover, go to definition, references, completion, rename, folding, formatting and inlay hints
+  come from the server.
+
+With `"semantic_tokens": "combined"` in Zed's settings the two layers are added on top of each
+other; `"full"` hides the tree-sitter colours.
+
+## How the server is found
+
+`src/lib.rs`, in order:
+
+1. `VOX_LSP_JS` from the shell environment (absolute path to a `vox-lsp.js`);
+2. a local development checkout at `D:\vox_projects\vox_analyzer\release\vox-analyzer\vox-lsp.js`;
+3. otherwise it downloads `vox-lsp.js` for `SERVER_VERSION` from the analyzer's latest GitHub
+   release into the extension's working directory and runs it with Node.
+
+Paths returned from `language_server_command` are resolved against the extension working
+directory, so the downloaded copy needs no absolute path. Node comes from
+`zed::node_binary_path()` (Zed's managed Node) and falls back to `node` on `PATH`.
+
+## Build and install (development)
+
+Requires Rust with the `wasm32-wasip2` target.
+
+```powershell
+cd zed-vox
+.\build.ps1
+```
+
+Then in Zed: **Extensions → Install Dev Extension → select this folder**.
+
+The grammar clone is handled by Zed; to rebuild the wasm used by `vox-analyzer`'s grammar check
+run `..\scripts\build-grammar-wasm.ps1 -Install` from the analyzer checkout.
+
+## Releasing
+
+1. Bump `version` in `extension.toml`.
+2. Point `[grammars.vox].rev` at the new `vox-grammar` commit.
+3. Bump `SERVER_VERSION` in `src/lib.rs` to the analyzer release to run.
+4. Tag the extension repository (`git tag v0.3.0 && git push --tags`).
+
+The Zed registry tracks the repository's tags; a published version is immutable, so every change
+needs a new version number.
+
+## Notes
+
+- `.v` is also used by Verilog/V; use `.vox`, or disable the other language extension if the wrong
+  language wins.
+- You can test the server without Zed: `node vox-lsp.js --check demo.vox`.
+- Check `zed: open log` if the server does not start; a grammar problem shows up as
+  `failed to load language Vox`.
