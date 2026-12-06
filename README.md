@@ -45,6 +45,30 @@ Then in Zed: **Extensions → Install Dev Extension → select this folder**.
 The grammar clone is handled by Zed; to rebuild the wasm used by `vox-analyzer`'s grammar check
 run `..\scripts\build-grammar-wasm.ps1 -Install` from the analyzer checkout.
 
+## Grammar build on Zed 1.31
+
+Zed compiles `src/parser.c` itself before loading a language, but the C-to-Wasm compiler bundled
+with Zed 1.31 (`%LOCALAPPDATA%\Zed\extensions\build\wasi-sdk`, a zig-based `clang` shim) emits a
+module **without the `dylink.0` custom section**. Tree-sitter's Wasm loader requires it, so the
+language fails with:
+
+```
+Failed to parse Wasm: failed to parse dylink section of Wasm module
+```
+
+Until this is fixed upstream, build the grammar with the project's own toolchain and let Zed reuse
+it (the builder skips compiling when `grammars/vox.wasm` is newer than the checked-out
+`src/parser.c`):
+
+```powershell
+..\scripts\build-grammar-wasm.ps1                    # writes ..\vox-grammar\vox.wasm
+New-Item -ItemType Directory -Force grammars | Out-Null
+Copy-Item ..\vox-grammar\vox.wasm grammars\vox.wasm
+(Get-Item grammars\vox.wasm).LastWriteTime = Get-Date
+```
+
+`grammars/` is git-ignored (it contains the checked-out grammar and the compiled wasm).
+
 ## Releasing
 
 1. Bump `version` in `extension.toml`.

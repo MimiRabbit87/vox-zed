@@ -1,3 +1,10 @@
 # Built by build.ps1 / `cargo build --release --target wasm32-wasip2`
 /target/
 /extension.wasm
+
+# Grammar checkout + compiled wasm. Zed normally builds this itself, but the
+# compiler it ships with emits a Wasm module without a `dylink.0` section, which
+# tree-sitter refuses to load; a wasm built by scripts/build-grammar-wasm.ps1 is
+# copied here instead (and is newer than the checked-out parser.c, so Zed keeps
+# it).
+/grammars/
