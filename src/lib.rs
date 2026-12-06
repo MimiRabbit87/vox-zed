@@ -39,7 +39,7 @@ impl VoxExtension {
             return Ok(DEV_SERVER_JS.to_string());
         }
 
-        let relative = format!("vox-lsp/{SERVER_VERSION}/vox-lsp.js");
+        let relative = format!("vox-lsp-{SERVER_VERSION}.js");
         if !std::path::Path::new(&relative).exists() {
             zed::set_language_server_installation_status(
                 language_server_id,

@@ -25,7 +25,7 @@ other; `"full"` hides the tree-sitter colours.
 1. `VOX_LSP_JS` from the shell environment (absolute path to a `vox-lsp.js`);
 2. a local development checkout at `D:\vox_projects\vox_analyzer\release\vox-analyzer\vox-lsp.js`;
 3. otherwise it downloads `vox-lsp.js` for `SERVER_VERSION` from the analyzer's latest GitHub
-   release into the extension's working directory and runs it with Node.
+   release into the extension's working directory (`vox-lsp-<version>.js`) and runs it with Node.
 
 Paths returned from `language_server_command` are resolved against the extension working
 directory, so the downloaded copy needs no absolute path. Node comes from
