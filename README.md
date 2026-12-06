@@ -1,5 +1,10 @@
 # Zed extension for Vox
 
+> [!IMPORTANT]
+> **AI-assisted project.** This extension and the language server it drives were written with AI
+> coding agents (DeepSeek Harness + a deepseek model). Expect AI-typical rough edges — issues and
+> pull requests are welcome.
+
 Teaches Zed about the Vox language and connects the **vox-analyzer** language server.
 
 - Language: the native **tree-sitter-vox** grammar from
