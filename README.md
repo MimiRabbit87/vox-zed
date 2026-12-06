@@ -22,13 +22,14 @@ other; `"full"` hides the tree-sitter colours.
 
 `src/lib.rs`, in order:
 
-1. `VOX_LSP_JS` from the shell environment (absolute path to a `vox-lsp.js`);
-2. a local development checkout at `D:\vox_projects\vox_analyzer\release\vox-analyzer\vox-lsp.js`;
-3. otherwise it downloads `vox-lsp.js` for `SERVER_VERSION` from the analyzer's latest GitHub
+1. `VOX_LSP_JS` from the shell environment (absolute path to a `vox-lsp.js`), for local
+   experiments — the extension sandbox cannot read it, but `node` can;
+2. otherwise it downloads `vox-lsp.js` for `SERVER_VERSION` from the analyzer's latest GitHub
    release into the extension's working directory (`vox-lsp-<version>.js`) and runs it with Node.
 
-Paths returned from `language_server_command` are resolved against the extension working
-directory, so the downloaded copy needs no absolute path. Node comes from
+Zed only resolves relative paths for the *command* it spawns, not for arguments, so the script is
+passed to `node` as an **absolute** path built from the extension's working directory
+(`std::env::current_dir()`, which is the extension's cwd). Node comes from
 `zed::node_binary_path()` (Zed's managed Node) and falls back to `node` on `PATH`.
 
 ## Build and install (development)
