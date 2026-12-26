@@ -1,6 +1,6 @@
 id = "vox"
 name = "Vox"
-version = "0.3.3"
+version = "0.3.4"
 schema_version = 1
 authors = ["MimiRabbit87"]
 description = "Vox language support: native tree-sitter grammar and the vox-analyzer language server."

@@ -40,7 +40,19 @@ impl VoxExtension {
             .map_err(|error| format!("cannot resolve the extension working directory: {error}"))?
             .join(&file_name);
 
-        if !script.exists() {
+        // An interrupted download leaves a truncated file behind, and the
+        // extension would keep running it (`SyntaxError: Unexpected end of
+        // input`). The real bundle is about 780 KB, so anything far smaller is
+        // incomplete and gets fetched again.
+        const MIN_SERVER_BYTES: u64 = 200_000;
+        let complete = |path: &std::path::Path| -> bool {
+            std::fs::metadata(path)
+                .map(|meta| meta.len() >= MIN_SERVER_BYTES)
+                .unwrap_or(false)
+        };
+
+        if !complete(&script) {
+            let _ = std::fs::remove_file(&script);
             zed::set_language_server_installation_status(
                 language_server_id,
                 &zed::LanguageServerInstallationStatus::Downloading,
@@ -51,6 +63,13 @@ impl VoxExtension {
                 language_server_id,
                 &zed::LanguageServerInstallationStatus::None,
             );
+            if !complete(&script) {
+                return Err(format!(
+                    "downloaded vox-lsp {SERVER_VERSION} is incomplete ({} bytes); delete {} and reload the extension",
+                    std::fs::metadata(&script).map(|meta| meta.len()).unwrap_or(0),
+                    script.display()
+                ));
+            }
         }
 
         Ok(script.to_string_lossy().into_owned())
