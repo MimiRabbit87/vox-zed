@@ -1,6 +1,6 @@
 id = "vox"
 name = "Vox"
-version = "0.3.1"
+version = "0.3.2"
 schema_version = 1
 authors = ["MimiRabbit87"]
 description = "Vox language support: native tree-sitter grammar and the vox-analyzer language server."
@@ -8,7 +8,7 @@ repository = "https://github.com/MimiRabbit87/vox-zed"
 
 [grammars.vox]
 repository = "https://github.com/MimiRabbit87/vox-grammar"
-rev = "0bd12e8033b455715514949c55f9931bb219c486"
+rev = "b3435106fb0c61b79a3c1c6d1bdef93a5fb92365"
 
 [language_servers.vox-analyzer]
 name = "Vox Analyzer"
