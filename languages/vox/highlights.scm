@@ -7,8 +7,10 @@
 ; Comments
 ; ---------------------------------------------------------------------------
 (line_comment) @comment
+((line_comment) @comment.doc
+ (#match? @comment.doc "^///($|[^/])"))
 (block_comment) @comment
-(doc_comment) @comment.documentation
+(doc_comment) @comment.doc
 
 ; ---------------------------------------------------------------------------
 ; Literals

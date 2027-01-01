@@ -10,6 +10,8 @@ brackets = [
     { start = "{", end = "}", close = true, newline = true, not_in = ["string", "comment"] },
     { start = "\"", end = "\"", close = true, newline = false, not_in = ["string", "comment"] },
     { start = "'", end = "'", close = true, newline = false, not_in = ["string", "comment"] },
-    { start = "/-", end = "-/", close = true, newline = false, not_in = ["string", "comment"] },
-    { start = "/*", end = "*/", close = true, newline = false, not_in = ["string", "comment"] },
+    # Include the leading space so completion produces `/* */` / `/- -/`
+    # with the caret after the opening delimiter, before that space.
+    { start = "/-", end = " -/", close = true, newline = false, not_in = ["string", "comment"] },
+    { start = "/*", end = " */", close = true, newline = false, not_in = ["string", "comment"] },
 ]
