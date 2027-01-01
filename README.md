@@ -10,7 +10,9 @@ Teaches Zed about the Vox language and connects the **vox-analyzer** language se
 - Language: the native **tree-sitter-vox** grammar from
   [`vox-grammar`](https://github.com/MimiRabbit87/vox-grammar), pinned by `rev` in `extension.toml`.
   It parses every file in `Lib/Code` without error nodes, so highlighting, rainbow brackets,
-  auto-indent and the outline follow real Vox syntax.
+  auto-indent and the outline follow real Vox syntax. Brackets, quotes and Vox's `/- ... -/`
+  doc comments close automatically, closing delimiters stay aligned with their opener, and
+  pairs are suppressed inside comments and strings.
 - Language server: [`vox-analyzer`](https://github.com/MimiRabbit87/vox-analyzer). Diagnostics,
   hover, go to definition, references, completion, rename, folding, formatting and inlay hints
   come from the server.
