@@ -2,7 +2,7 @@ use zed_extension_api::{self as zed, Command, DownloadedFileType, LanguageServer
 
 /// Release of the analyzer whose `vox-lsp.js` this extension runs. Bump it
 /// together with the `vox-analyzer` release; a new version is a fresh download.
-const SERVER_VERSION: &str = "0.24.5";
+const SERVER_VERSION: &str = "0.25.0";
 
 /// Asset attached to every tagged `vox-analyzer` release.
 const SERVER_URL: &str =
